@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Photobooth</title>
+    <link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+    <section id="welcome"><h1>Welcome</h1><button data-go="consent">Lanjut</button></section>
+    <section id="consent" hidden><h1>Persetujuan</h1><button data-go="template">Lanjut</button></section>
+    <section id="template" hidden><h1>Template</h1><button data-go="setup">Lanjut</button></section>
+    <section id="setup" hidden><h1>Setup</h1><button data-go="capture">Lanjut</button></section>
+    <section id="capture" hidden><h1>Foto</h1><button data-go="decorate">Lanjut</button></section>
+    <section id="decorate" hidden><h1>Hias</h1><button data-go="result">Lanjut</button></section>
+    <section id="result" hidden><h1>Hasil</h1><button data-go="welcome">Selesai</button></section>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
