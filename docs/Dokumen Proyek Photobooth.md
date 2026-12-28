@@ -13,8 +13,7 @@ Web photobooth untuk kafe, tugas PKL 6 orang dengan pembimbing sebagai klien. Se
 | `welcome` | Tombol Mulai | Job A |
 | `consent` | Persetujuan foto; kamera belum aktif | Job A |
 | `template` | Pilih layout dan frame | Job A |
-| `setup` | Pilih filter dan timer | Job A |
-| `capture` | Hitung mundur, jepret, retake atau lanjut | Job B |
+| `capture` | Pratinjau kamera; pilih filter, timer, dan mirror (tombol: Job A); hitung mundur, jepret, retake atau lanjut | Job B |
 | `decorate` | Stiker, teks bawah, tombol Selesai | Job D |
 | `result` | Foto, QR WiFi, QR unduh, cetak, tombol X | Job F |
 | Halaman unduhan (di HP) | Foto berframe, foto satuan, GIF | Job E |
@@ -25,7 +24,8 @@ Web photobooth untuk kafe, tugas PKL 6 orang dengan pembimbing sebagai klien. Se
 - Frame: 6. Stiker: 18
 - Filter: Asli, Hitam Putih, Sepia, Hangat, Dingin
 - Timer: 3 atau 5 detik
-- Efek cermin hanya di layar kamera; hasil foto tidak terbalik
+- Mirror bisa dinyalakan atau dimatikan di layar kamera (awalnya aktif); hasil foto mengikuti pilihan
+- Pilihan filter, timer, dan mirror berlaku untuk semua foto dalam satu sesi: dikunci setelah jepretan pertama, termasuk saat retake
 - Retake per foto
 - Stiker bisa digeser, diubah ukuran, dan dihapus
 - Teks bawah boleh dikosongkan, maksimal 30 huruf
@@ -71,7 +71,8 @@ export const state = {
   frameId: 'f1',
   filterId: 'asli',     // 'asli' | 'bw' | 'sepia' | 'hangat' | 'dingin'
   timer: 3,             // 3 | 5
-  photos: [],           // canvas per slot, tanpa cermin dan tanpa filter
+  mirror: true,         // hasil jepret mengikuti pilihan ini
+  photos: [],           // canvas per slot, sudah mengikuti mirror, tanpa filter
   stickers: [],         // {src, x, y, w, h} dalam piksel gambar akhir
   text: ''
 };
@@ -147,7 +148,7 @@ Setiap job: 8 poin coding, tampilan bagiannya sendiri, menguji sendiri, me-revie
 |---|---|
 | `index.html`, `state.js`, `goTo`, `resetState` | 3 |
 | Layar welcome dan consent | 1 |
-| Layar template (pratinjau) dan setup | 2 |
+| Layar template (pratinjau) dan tombol filter, timer, mirror di layar kamera | 2 |
 | Kembali otomatis setelah 90 detik | 1 |
 | `base.css`: warna, tombol, huruf | 1 |
 
@@ -157,7 +158,7 @@ Setiap job: 8 poin coding, tampilan bagiannya sendiri, menguji sendiri, me-revie
 
 | Tugas | Poin |
 |---|---|
-| `getUserMedia` dan efek cermin | 2 |
+| `getUserMedia`, pratinjau filter, dan mirror | 2 |
 | Hitung mundur 3 atau 5 detik | 2 |
 | Jepret sesuai jumlah slot | 2 |
 | Retake atau lanjut | 2 |
