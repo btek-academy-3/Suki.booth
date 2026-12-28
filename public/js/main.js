@@ -1,11 +1,17 @@
-export function goTo(layar) {
-    document.querySelectorAll('section').forEach((s) => {
-    s.hidden = s.id !== layar;
-    });
-    document.dispatchEvent(new CustomEvent('screen', { detail: layar }));
+function goTo(namaLayar) {
+    let semua = document.getElementsByClassName("layar");
+
+    for (let i = 0; i < semua.length; i++) {
+    semua[i].style.display = "none";
+    }
+
+    document.getElementById(namaLayar).style.display = "block";
+
+    if (namaLayar == "welcome") {
+    resetState();
+    document.getElementById("cek").checked = false;
+    document.getElementById("lanjut").disabled = true;
+    }
 }
 
-document.addEventListener('click', (e) => {
-    const tombol = e.target.closest('[data-go]');
-    if (tombol) goTo(tombol.dataset.go);
-});
+goTo("welcome");

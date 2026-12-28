@@ -1,10 +1,21 @@
-function awal() {
-    return { consent: false, layout: null, frame: null, filter: null,
-            timer: null, photos: [], stickers: [], text: '' };
-}
+let state = {
+    setuju: false,
+    layout: "",
+    frame: "",
+    filter: "",
+    timer: 3,
+    photos: [],
+    stickers: [],
+    text: ""
+};
 
-export const state = awal();
-
-export function resetState() {
-    Object.assign(state, awal());
+function resetState() {
+    state.setuju = false;
+    state.layout = "";
+    state.frame = "";
+    state.filter = "";
+    state.timer = 3;
+    state.photos = [];
+    state.stickers = [];
+    state.text = "";
 }

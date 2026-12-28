@@ -1,2 +1,68 @@
-body { font-family: sans-serif; text-align: center; }
-button { font-size: 1.5rem; padding: 12px 32px; }
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap');
+
+body{
+    background-color: lightblue;
+}
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 32px;
+    background: white;
+    border-radius: 999px;
+    box-shadow: 0 6px 20px #0001;
+    font-family: 'Fredoka', sans-serif;
+    color: #2d2a4a;
+}
+
+h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.suki {
+    color: gold;
+}
+
+p {
+    margin: 0;
+}
+
+.navbar > span p {
+    display: flex;
+    gap: 32px;
+}
+
+a {
+    text-decoration: none;
+    color: #2d2a4a;
+    font-weight: 600;
+}
+
+.beranda,
+.frame,
+.caraPakai {
+    padding-bottom: 4px;
+    border-bottom: 3px solid transparent;
+}
+
+.beranda:hover,
+.frame:hover,
+.caraPakai:hover {
+    border-bottom-color: gold;
+}
+
+.navbar .mulaiFoto {
+    display: inline-block;
+    padding: 12px 28px;
+    background: gold;
+    border-radius: 999px;
+    box-shadow: 0 4px 0 goldenrod;
+}
+
+.navbar .mulaiFoto:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 goldenrod;
+}
