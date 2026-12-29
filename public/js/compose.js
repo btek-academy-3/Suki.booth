@@ -1,4 +1,3 @@
-
 export const FILTERS = {
   asli: 'none',
   bw: 'grayscale(1)',
@@ -7,7 +6,6 @@ export const FILTERS = {
   dingin: 'hue-rotate(15deg) saturate(0.9) brightness(1.05)'
 };
 
-// Ukuran canvas setiap layout
 export const LAYOUTS = {
   strip3: {
     width: 600,
@@ -28,9 +26,6 @@ export const LAYOUTS = {
   }
 };
 
-// Konfigurasi posisi lubang foto masing-masing frame.
-// x, y = posisi kiri atas.
-// w, h = lebar dan tinggi lubang.
 export const FRAME_CONFIG = {
   strip3: {
     f3: [
@@ -120,7 +115,6 @@ export const FRAME_CONFIG = {
   }
 };
 
-
 const FRAME_FILES = {
   strip3: {
     f3: 'f3.png',
@@ -143,7 +137,6 @@ const FRAME_FILES = {
     f6: 'f6_2.png'
   }
 };
-
 
 const imageCache = new Map();
 
@@ -329,19 +322,39 @@ function drawText(ctx, currentState, layout, options = {}) {
 
   ctx.filter = 'none';
   ctx.fillStyle = options.textColor || '#1f2937';
-  ctx.font = options.font || '600 36px sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
-  const y =
+  const centerX = layout.width / 2;
+
+  const centerY =
     layout.textArea.y +
     (layout.height - layout.textArea.y) / 2;
 
+  const maxWidth = layout.width - 60;
+
+  const fontSize = options.fontSize || 36;
+  const fontWeight = options.fontWeight || 600;
+  const fontFamily = options.fontFamily || 'sans-serif';
+
+  let currentFontSize = fontSize;
+
+  ctx.font = `${fontWeight} ${currentFontSize}px ${fontFamily}`;
+
+  while (
+    ctx.measureText(value).width > maxWidth &&
+    currentFontSize > 12
+  ) {
+    currentFontSize -= 1;
+
+    ctx.font = `${fontWeight} ${currentFontSize}px ${fontFamily}`;
+  }
+
   ctx.fillText(
     value,
-    layout.width / 2,
-    y,
-    layout.width - 60
+    centerX,
+    centerY,
+    maxWidth
   );
 
   ctx.restore();
@@ -369,7 +382,6 @@ export async function compose(currentState = {}, options = {}) {
     throw new Error('Canvas context tidak dapat dibuat.');
   }
 
-  // Background
   ctx.fillStyle = options.background || '#ffffff';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -382,8 +394,6 @@ export async function compose(currentState = {}, options = {}) {
     options.filters || FILTERS
   );
 
-  // Foto digambar di belakang frame.
-  // Transparansi frame akan memperlihatkan foto.
   slots.forEach((slot, index) => {
     const photo = photos[index];
 
@@ -404,7 +414,6 @@ export async function compose(currentState = {}, options = {}) {
     ctx.restore();
   });
 
-  // Frame digambar di atas foto.
   const frameUrl = options.frameSrc ||
     getFrameUrl(
       currentState.layoutId,
