@@ -1,56 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pilih Layout</title>
     <link rel="stylesheet" href="../css/base.css">
 </head>
-<body>
+<body class="halamanLayout">
     <div class="memilihLayout">
         <h1>Pilih Layout Sesuai Selera</h1>
+        <p>Klik salah satu frame favoritmu</p>
     </div>
+
     <div class="kartuTengahLayout">
-        <div class="kartuMemilihLayout">
-            <img src="../../assets/frames/f1.png">
-        </div>
-        <div class="kartuMemilihLayout">
-            <img src="../../assets/frames/f1.png">
-        </div>
-        <div class="kartuMemilihLayout">
-            <img src="../../assets/frames/f1.png">
-        </div>
-        <div class="kartuMemilihLayout">
-            <img src="../../assets/frames/f1.png">
-        </div>
-        <div class="kartuMemilihLayout">
-            <img src="../../assets/frames/f1.png">
-        </div>
-        <div class="kartuMemilihLayout">
-            <img src="../../assets/frames/f1.png">
-        </div>
-        <div class="kartuMemilihLayout">
-            <img src="../../assets/frames/f1.png">
-        </div>
-        <div class="kartuMemilihLayout">
-            <img src="../../assets/frames/f1.png">
-        </div>
-        <div class="kartuMemilihLayout">
-            <img src="../../assets/frames/f1.png">
-        </div>
-        <div class="kartuMemilihLayout">
-            <img src="../../assets/frames/f1.png">
-        </div>
-        <div class="kartuMemilihLayout">
-            <img src="../../assets/frames/f1.png">
-        </div>
-        <div class="kartuMemilihLayout">
-            <img src="../../assets/frames/f1.png">
-        </div>
+        <label class="kartuMemilihLayout"><input type="radio" name="layout" value="1" onchange="pilihLayout(this)"><img src="../../assets/frames/f1.png" alt="Frame 1"></label>
+        <label class="kartuMemilihLayout"><input type="radio" name="layout" value="2" onchange="pilihLayout(this)"><img src="../../assets/frames/f1.png" alt="Frame 2"></label>
+        <label class="kartuMemilihLayout"><input type="radio" name="layout" value="3" onchange="pilihLayout(this)"><img src="../../assets/frames/f1.png" alt="Frame 3"></label>
+        <label class="kartuMemilihLayout"><input type="radio" name="layout" value="4" onchange="pilihLayout(this)"><img src="../../assets/frames/f1.png" alt="Frame 4"></label>
+        <label class="kartuMemilihLayout"><input type="radio" name="layout" value="5" onchange="pilihLayout(this)"><img src="../../assets/frames/f1.png" alt="Frame 5"></label>
+        <label class="kartuMemilihLayout"><input type="radio" name="layout" value="6" onchange="pilihLayout(this)"><img src="../../assets/frames/f1.png" alt="Frame 6"></label>
+        <label class="kartuMemilihLayout"><input type="radio" name="layout" value="7" onchange="pilihLayout(this)"><img src="../../assets/frames/f1.png" alt="Frame 7"></label>
+        <label class="kartuMemilihLayout"><input type="radio" name="layout" value="8" onchange="pilihLayout(this)"><img src="../../assets/frames/f1.png" alt="Frame 8"></label>
+        <label class="kartuMemilihLayout"><input type="radio" name="layout" value="9" onchange="pilihLayout(this)"><img src="../../assets/frames/f1.png" alt="Frame 9"></label>
+        <label class="kartuMemilihLayout"><input type="radio" name="layout" value="10" onchange="pilihLayout(this)"><img src="../../assets/frames/f1.png" alt="Frame 10"></label>
+        <label class="kartuMemilihLayout"><input type="radio" name="layout" value="11" onchange="pilihLayout(this)"><img src="../../assets/frames/f1.png" alt="Frame 11"></label>
+        <label class="kartuMemilihLayout"><input type="radio" name="layout" value="12" onchange="pilihLayout(this)"><img src="../../assets/frames/f1.png" alt="Frame 12"></label>
     </div>
-    <div class="tombol">
-            <a href="mintaPersetujuan.html"><input class="kembali" type="submit" value="Kembali"></a>
-            <a href="pemotretan.html"><input class="lanjut" type="submit" value="Lanjut"></a>
+
+    <div class="tombol tombolLayout">
+        <a href="mintaPersetujuan.html" class="kembali">Kembali</a>
+        <button id="lanjut" class="lanjut" type="button" onclick="pindahKamera()" disabled>Lanjut</button>
     </div>
+
+    <script src="../js/style.js"></script>
 </body>
 </html>

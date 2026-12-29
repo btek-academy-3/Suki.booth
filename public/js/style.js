@@ -16,3 +16,12 @@ function cekPersetujuan() {
 function pindahHalaman() {
     window.location.href = "pilihLayout.html";
 }
+
+function pilihLayout(input) {
+    document.getElementById("lanjut").disabled = false;
+    localStorage.setItem("layout", input.value);
+}
+
+function pindahKamera() {
+    window.location.href = "pemotretan.html";
+}

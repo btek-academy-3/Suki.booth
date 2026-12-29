@@ -284,25 +284,75 @@ html{
     box-shadow: 0 5px 0 #a5abb5;
     cursor: not-allowed;
 }
+.halamanLayout{
+    padding: 32px 24px 0;
+}
 .memilihLayout{
-    display: flex;
-    justify-content: center;
+    text-align: center;
+    color: #2F80C9;
 }
-.kartuMemilihLayout{
-    display: flex;
-    justify-content: center;
-}
-.kartuMemilihLayout img{
-    height: 300px;
+.memilihLayout h1{
+    margin: 0 0 8px;
 }
 .kartuTengahLayout{
     display: grid;
-    grid-template-columns: repeat(5 , 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 24px;
-    max-width: 700px;
-    margin: 32px auto 0;
-    padding: 0 16px;
+    max-width: 1000px;
+    margin: 32px auto;
 }
+.kartuMemilihLayout{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+    background: white;
+    border: 4px solid transparent;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px #0001;
+    cursor: pointer;
+    transition: .2s;
+}
+.kartuMemilihLayout:hover{
+    transform: translateY(-6px);
+}
+.kartuMemilihLayout input{
+    position: absolute;
+    opacity: 0;
+}
+.kartuMemilihLayout img{
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+.kartuMemilihLayout:has(input:checked){
+    border-color: #2F80C9;
+    background: #eef5fc;
+}
+.kartuMemilihLayout:has(input:checked)::after{
+    content: "✓";
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: #2F80C9;
+    color: white;
+    border-radius: 50%;
+    font-weight: 700;
+}
+.tombolLayout{
+    position: sticky;
+    bottom: 0;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 16px 0 24px;
+}
+.tombolLayout .kembali{
+    text-align: center;
+}   
 .tengahMasalah{
     display: flex;
 }
