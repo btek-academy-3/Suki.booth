@@ -1,6 +1,6 @@
 export let state = {
     setuju: false,
-    layoutId: "strip3",
+    layoutId: "strip4",
     frameId: "",
     filterId: "asli",
     timer: 3,
@@ -12,7 +12,7 @@ export let state = {
 
 export function resetState() {
     state.setuju = false;
-    state.layoutId = "strip3";
+    state.layoutId = "strip4";
     state.frameId = "";
     state.filterId = "asli";
     state.timer = 3;
