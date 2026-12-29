@@ -14,6 +14,7 @@ export function goTo(namaLayar) {
 
     document.getElementById(namaLayar).style.display = "block";
     segarkan();
+    document.dispatchEvent(new CustomEvent("layarAktif", { detail: namaLayar }));
     window.scrollTo(0, 0);
 }
 
