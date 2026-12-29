@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
+
+*{
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+    padding: 16px 24px;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #e4eff9, #fff8d9);
+    background-attachment: fixed;
+    font-family: 'Fredoka', sans-serif;
+    color: #2d2a4a;
+    overflow-x: hidden;
+}
+p{
+    margin: 0;
+}
+a{
+    text-decoration: none;
+    color: #2d2a4a;
+    font-weight: 600;
+}
+
+/* navbar */
+.navbar{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 32px;
+    background: white;
+    border-radius: 999px;
+    box-shadow: 0 6px 20px #0001;
+}
+.kata{
+    margin: 0;
+    font-size: 24px;
+    color: #2F80C9;
+}
+.suki{
+    color: gold;
+}
+.dot{
+    color: black;
+}
+.navbar > span p{
+    display: flex;
+    gap: 32px;
+}
+.beranda,
+.frame,
+.caraPakai{
+    padding-bottom: 4px;
+    border-bottom: 3px solid transparent;
+    transition: .3s;
+}
+.beranda:hover,
+.frame:hover,
+.caraPakai:hover{
+    border-bottom-color: gold;
+}
+.mulaiFoto{
+    display: inline-block;
+    padding: 12px 28px;
+    background: gold;
+    border-radius: 999px;
+    box-shadow: 0 4px 0 goldenrod;
+}
+.mulaiFoto:active{
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 goldenrod;
+}
+
+/* isi halaman */
+.tengah{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 48px auto 0;
+    padding: 0 24px;
+}
+.nama{
+    margin: 0 0 16px;
+    font-size: 72px;
+    font-weight: 700;
+    color: #2F80C9;
+    text-shadow: 0 4px 0 #fff;
+}
+.nama span{
+    display: inline-block;
+    transition: .3s;
+    cursor: pointer;
+}
+.nama span:hover{
+    transform: scale(1.3) translateY(-8px);
+    color: gold;
+}
+.kalimatPelengkap{
+    max-width: 600px;
+    font-size: 22px;
+    line-height: 1.6;
+}
+
+/* tombol */
+.navigation{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+.capture{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 32px;
+    background: #2F80C9;
+    color: white;
+    border-radius: 999px;
+    box-shadow: 0 5px 0 #1f5f99;
+    transition: .2s;
+}
+.capture:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 #1f5f99;
+}
+.capture:active{
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #1f5f99;
+}
+.capture svg{
+    width: 24px;
+    height: 24px;
+}
+.explore{
+    padding-bottom: 4px;
+    border-bottom: 2px solid #2d2a4a;
+    transition: .3s;
+}
+.explore:hover{
+    color: #2F80C9;
+    border-bottom-color: #2F80C9;
+}
+
+/* frame */
+img{
+    width: 280px;
+    height: 480px;
+    margin-right: 40px;
+    border-radius: 12px;
+    transform: rotate(4deg);
+    box-shadow: 0 20px 40px #0003;
+    transition: .3s;
+}
+img:hover{
+    transform: rotate(0) scale(1.03);
+}
