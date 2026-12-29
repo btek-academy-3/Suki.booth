@@ -399,3 +399,49 @@ html{
     justify-content: center;
     margin-top: 50px;
 }
+body{ padding-top: 16px; }
+.layar{ display: none; }
+#welcome{ padding-top: 114px; }
+#consent .kotakPersetujuan{ margin: 10vh auto 0; }
+footer{ text-align: center; }
+.judulLayar{ text-align: center; color: #2F80C9; }
+.baris{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.pilihan{
+    padding: 12px 24px;
+    background: white;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    font: 600 16px 'Fredoka', sans-serif;
+    color: #2d2a4a;
+    cursor: pointer;
+}
+.pilihan.aktif,
+.kartuMemilihLayout.aktif{
+    border-color: #2F80C9;
+    background: #eef5fc;
+}
+.navigasiLayar{ max-width: 500px; margin: 32px auto; }
+.areaKamera{ position: relative; max-width: 640px; margin: 0 auto 20px; }
+.areaKamera video{
+    display: block;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 20px;
+}
+#hitung{
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 120px;
+    color: white;
+    pointer-events: none;
+}
+#daftarFrame{ align-items: start; }
+#daftarFrame img{ width: 100%; height: auto; align-self: flex-start; }

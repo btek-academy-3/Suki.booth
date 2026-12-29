@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>capture</title>
+</head>
+<body>
+    <h1 class="judulLayar">Siap-siap Foto!</h1>
+
+    <div class="areaKamera">
+        <video id="video" class="kamera" autoplay playsinline muted></video>
+        <div id="hitung"></div>
+    </div>
+
+    <div class="baris">
+        <button type="button" class="pilihan" data-filter="asli">Asli</button>
+        <button type="button" class="pilihan" data-filter="bw">Hitam Putih</button>
+        <button type="button" class="pilihan" data-filter="sepia">Sepia</button>
+        <button type="button" class="pilihan" data-filter="hangat">Hangat</button>
+        <button type="button" class="pilihan" data-filter="dingin">Dingin</button>
+    </div>
+
+    <div class="baris">
+        <button type="button" class="pilihan" data-timer="3">3 detik</button>
+        <button type="button" class="pilihan" data-timer="5">5 detik</button>
+        <button type="button" class="pilihan" id="tombolMirror">Mirror</button>
+    </div>
+
+    <div class="tombol navigasiLayar">
+        <button type="button" class="kembali" data-ke="setup">Kembali</button>
+        <button type="button" class="lanjut" data-ke="decorate">Lanjut</button>
+    </div>
+</body>
+</html>

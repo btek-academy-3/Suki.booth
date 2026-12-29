@@ -1,20 +1,22 @@
-let state = {
+export let state = {
     setuju: false,
-    layout: "",
-    frame: "",
-    filter: "",
+    layoutId: "strip3",
+    frameId: "",
+    filterId: "asli",
     timer: 3,
+    mirror: true,
     photos: [],
     stickers: [],
     text: ""
 };
 
-function resetState() {
+export function resetState() {
     state.setuju = false;
-    state.layout = "";
-    state.frame = "";
-    state.filter = "";
+    state.layoutId = "strip3";
+    state.frameId = "";
+    state.filterId = "asli";
     state.timer = 3;
+    state.mirror = true;
     state.photos = [];
     state.stickers = [];
     state.text = "";
