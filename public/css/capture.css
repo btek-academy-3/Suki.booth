@@ -4,3 +4,6 @@
   transform: scaleX(-1); 
   background: #000;
 }
+
+[hidden] { display: none !important; }
+#pratinjauFoto canvas { width: 100%; max-width: 320px; } 
