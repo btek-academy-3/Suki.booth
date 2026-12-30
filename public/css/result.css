@@ -109,3 +109,9 @@
 #btn-close-result:hover {
     background: #1f5f99;
 }
+
+#download-qr img {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+}

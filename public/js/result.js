@@ -1,3 +1,25 @@
+async function kirimDataKeServer(framed, photos, gif) {
+    const response = await fetch("/api/sessions", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            framed,
+            photos,
+            gif
+        })
+    });
+
+    if (!response.ok) {
+        throw new Error("Gagal mengirim data ke server");
+    }
+
+    return await response.json();
+}
+
+
+
 /* Menampilkan foto hasil photobooth */
 export function showResult(foto) {
     const photo = document.getElementById("result-photo");
@@ -64,4 +86,21 @@ export function initResult(goTo) {
             tampilkanWifiQR();
         }
     });
+}
+
+function tampilkanDownloadQR(qr) {
+    const tempatQR = document.getElementById("download-qr");
+
+    if (!tempatQR || !qr) {
+        console.error("QR Download tidak tersedia!");
+        return;
+    }
+
+    tempatQR.innerHTML = "";
+
+    const gambar = document.createElement("img");
+    gambar.src = qr;
+    gambar.alt = "QR Code Download";
+
+    tempatQR.appendChild(gambar);
 }
