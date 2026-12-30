@@ -1,0 +1,111 @@
+/* HALAMAN RESULT */
+#result {
+    min-height: 100vh;
+    padding: 35px 24px;
+    text-align: center;
+    color: #2d2a4a;
+    font-family: 'Fredoka', sans-serif;
+}
+
+#result h1 {
+    color: #2F80C9;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+#result > p {
+    margin-bottom: 25px;
+}
+
+/* FOTO HASIL */
+.photo-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px auto 30px;
+}
+
+#result-photo {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    border-radius: 18px;
+    border: 6px solid white;
+    box-shadow: 0 10px 25px #0002;
+    object-fit: contain;
+}
+
+/* KOTAK QR */
+.result-qr {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 25px auto;
+}
+
+.qr-box {
+    width: 190px;
+    padding: 18px;
+    background: white;
+    border: 3px solid #e4eff9;
+    border-radius: 22px;
+    box-shadow: 0 8px 20px #0001;
+}
+
+.qr-box h3 {
+    margin: 0 0 12px;
+    color: #2F80C9;
+    font-size: 18px;
+}
+
+.qr-box p {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+#wifi-qr-image {
+    display: block;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+#wifi-qr-status {
+    color: #777;
+}
+
+/* QR DOWNLOAD SEMENTARA */
+#download-qr {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eef5fc;
+    border: 2px dashed #2F80C9;
+    border-radius: 12px;
+    color: #2F80C9;
+    font-size: 14px;
+}
+
+/* TOMBOL X */
+#btn-close-result {
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: #2F80C9;
+    color: white;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #1f5f99;
+}
+
+#btn-close-result:hover {
+    background: #1f5f99;
+}
