@@ -1,78 +1,69 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Result</title>
-</head>
-<body>
-    <h1>Hasil Photobooth</h1>
-    <p>Terima kasih sudah berfoto bersama kami!</p>
+<h1>Hasil Photobooth</h1>
+<p>Terima kasih sudah berfoto bersama kami!</p>
 
-    <!-- Foto hasil photobooth -->
-    <div class="photo-container">
-        <img
-            id="result-photo"
-            src=""
-            alt="Hasil foto photobooth"
-        >
-    </div>
-
-    <!-- QR Code -->
-    <div class="result-qr">
-
-        <div class="qr-box">
-            <h3>WiFi Café</h3>
-
-            <img
-                id="wifi-qr-image"
-                src=""
-                alt="QR Code WiFi"
-            >
-
-            <p>Scan untuk terhubung ke WiFi</p>
-            <p id="wifi-qr-status">Memuat QR WiFi...</p>
-        </div>
-
-        <div class="qr-box">
-            <h3>Download Foto</h3>
-
-            <div id="download-qr">
-                QR Download
-            </div>
-
-            <p>Scan untuk mengunduh foto</p>
-        </div>
-
-    </div>
-
-    <div class="result-timer">
-        <p>Waktu sesi tersisa</p>
-        <h2 id="result-countdown">03:00</h2>
-
-        <div class="timer-track">
-            <div id="timer-progress"></div>
-        </div>
-
-        <small>Halaman akan kembali ke awal secara otomatis.</small>
-    </div>
-
-    <div class="print-area">
-        <div class="print-strip" id="print-strip-left"></div>
-        <div class="print-strip" id="print-strip-right"></div>
-    </div>
-
-    <button id="btn-print" type="button">
-        Cetak Foto
-    </button>
-
-    <!-- Tombol kembali -->
-    <button
-        id="btn-close-result"
-        type="button"
-        aria-label="Kembali ke awal"
+<!-- Foto hasil photobooth -->
+<div class="photo-container">
+    <img
+        id="result-photo"
+        src=""
+        alt="Hasil foto photobooth"
     >
-        ×
-    </button>
-</body>
-</html>
+</div>
+
+
+<div class="result-qr">
+    <!-- QR WiFi -->
+    <div class="qr-box">
+        <h3>WiFi Café</h3>
+        <img
+            id="wifi-qr-image"
+            src=""
+            alt="QR Code WiFi"
+            hidden
+        >
+        <p id="wifi-qr-status">Memuat QR WiFi...</p>
+    </div>
+
+    <!-- QR Download -->
+    <div class="qr-box">
+        <h3>Download Foto</h3>
+        <img
+            id="download-qr-image"
+            src=""
+            alt="QR Code Download Foto"
+            hidden
+        >
+        <p id="download-qr-status">Menunggu foto hasil...</p>
+    </div>
+</div>
+
+
+<!-- Timer -->
+<div class="result-timer">
+    <p>Waktu sesi tersisa</p>
+    <h2 id="result-countdown">03:00</h2>
+
+    <div class="timer-track">
+        <div id="timer-progress"></div>
+    </div>
+
+    <small>Halaman akan kembali ke awal secara otomatis.</small>
+</div>
+
+<!-- Area cetak -->
+<div class="print-area">
+    <div class="print-strip" id="print-strip-left"></div>
+    <div class="print-strip" id="print-strip-right"></div>
+</div>
+
+<button id="btn-print" type="button">
+    Cetak Foto
+</button>
+
+<button
+    id="btn-close-result"
+    type="button"
+    aria-label="Kembali ke awal"
+>
+    ×
+</button>
