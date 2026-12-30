@@ -1,6 +1,7 @@
 import { resetState } from "./state.js";
 import { siapkanLayarAwal, segarkan } from "./screens-awal.js";
 import "./screens-capture.js";
+import './decorate.js';
 
 let layar = document.getElementsByClassName("layar");
 
