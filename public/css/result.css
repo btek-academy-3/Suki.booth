@@ -77,19 +77,17 @@
     color: #777;
 }
 
-/* QR DOWNLOAD SEMENTARA */
-#download-qr {
+/* QR DOWNLOAD */
+#download-qr-image {
+    display: block;
     width: 140px;
     height: 140px;
     margin: 0 auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #eef5fc;
-    border: 2px dashed #2F80C9;
-    border-radius: 12px;
-    color: #2F80C9;
-    font-size: 14px;
+    object-fit: contain;
+}
+
+#download-qr-status {
+    color: #777;
 }
 
 /* TOMBOL X */
@@ -110,11 +108,7 @@
     background: #1f5f99;
 }
 
-#download-qr img {
-    width: 140px;
-    height: 140px;
-    object-fit: contain;
-}
+
 
 /* TIMER RESULT */
 .result-timer {
@@ -172,59 +166,93 @@
     cursor: pointer;
 }
 
-/* AREA CETAK 4R */
+
+/* AREA CETAK */
 .print-area {
     display: none;
 }
 
+/* PENGATURAN CETAK A4 */
 @media print {
+
     @page {
-        size: 4in 6in;
+        size: A4 portrait;
         margin: 0;
     }
 
+    html,
     body {
+        width: 210mm;
+        height: 297mm;
         margin: 0 !important;
         padding: 0 !important;
         background: white !important;
     }
 
     body * {
-        visibility: hidden;
+        visibility: hidden !important;
     }
 
+    /* Hanya area foto yang dicetak */
     .print-area,
     .print-area * {
-        visibility: visible;
+        visibility: visible !important;
     }
 
     .print-area {
         display: flex !important;
-        width: 6in;
-        height: 4in;
-        padding: 0.15in;
-        gap: 0.1in;
-        box-sizing: border-box;
-        justify-content: center;
+
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+
+        width: 20.4cm;
+        height: 15.2cm;
+
+        justify-content: space-between;
         align-items: center;
-    }
+        gap: 0;
 
-    .print-strip {
-        width: 2.8in;
-        height: 3.7in;
-        border: 1px solid #ddd;
+        padding: 0;
+        margin: 0;
         box-sizing: border-box;
     }
 
+    /* Ukuran foto 4R */
+    .print-strip {
+        width: 10.2cm;
+        height: 15.2cm;
+
+        flex: 0 0 10.2cm;
+
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-sizing: border-box;
+
+        overflow: hidden;
+    }
+
+    .print-strip img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    /* Sembunyikan elemen selain foto */
     #btn-print,
     #btn-close-result,
-    .result-timer {
+    .result-timer,
+    .result-qr,
+    .photo-container,
+    #result h1,
+    #result > p {
         display: none !important;
     }
 }
-.print-strip img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+#wifi-qr-image[hidden],
+#download-qr-image[hidden] {
+    display: none !important;
 }

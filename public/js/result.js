@@ -1,3 +1,4 @@
+
 /* Menampilkan foto hasil photobooth */
 export function showResult(foto) {
     const photo = document.getElementById("result-photo");
@@ -16,10 +17,7 @@ async function tampilkanWifiQR() {
     const gambarQR = document.getElementById("wifi-qr-image");
     const statusQR = document.getElementById("wifi-qr-status");
 
-    if (!gambarQR || !statusQR) {
-        console.error("Tempat QR WiFi tidak ditemukan!");
-        return;
-    }
+    if (!gambarQR || !statusQR) return;
 
     try {
         statusQR.textContent = "Memuat QR WiFi...";
@@ -33,12 +31,32 @@ async function tampilkanWifiQR() {
         const data = await response.json();
 
         if (!data.qr) {
+            gambarQR.hidden = true;
             statusQR.textContent = "QR WiFi belum tersedia.";
             return;
         }
 
-        gambarQR.src = data.qr;
+        gambarQR.onload = () => {
+        gambarQR.hidden = false;
         statusQR.textContent = "Scan untuk terhubung ke WiFi";
+    };
+
+    gambarQR.onerror = () => {
+        gambarQR.hidden = true;
+        statusQR.textContent = "Gambar QR WiFi gagal ditampilkan.";
+    };
+
+    gambarQR.src = data.qr;gambarQR.onload = () => {
+        gambarQR.hidden = false;
+        statusQR.textContent = "Scan untuk terhubung ke WiFi";
+    };
+
+    gambarQR.onerror = () => {
+        gambarQR.hidden = true;
+        statusQR.textContent = "Gambar QR WiFi gagal ditampilkan.";
+    };
+
+    gambarQR.src = data.qr;
 
     } catch (error) {
         console.error("Kesalahan QR WiFi:", error);
@@ -47,8 +65,29 @@ async function tampilkanWifiQR() {
 }
 
 
+/* Menampilkan QR Download dari server */
+function tampilkanDownloadQR(qr) {
+    const gambarQR = document.getElementById("download-qr-image");
+    const statusQR = document.getElementById("download-qr-status");
+
+    if (!gambarQR || !statusQR) return;
+
+    if (!qr) {
+        gambarQR.hidden = true;
+        statusQR.textContent = "QR Download belum tersedia.";
+        return;
+    }
+
+    gambarQR.src = qr;
+    gambarQR.hidden = false;
+    statusQR.textContent = "Scan menggunakan HP untuk mengunduh foto.";
+}
+
+
+/* Timer dan tombol result */
 export function initResult(goTo) {
     const tombolX = document.getElementById("btn-close-result");
+    const tombolPrint = document.getElementById("btn-print");
     const countdown = document.getElementById("result-countdown");
     const progress = document.getElementById("timer-progress");
 
@@ -70,8 +109,7 @@ export function initResult(goTo) {
         }
 
         if (progress) {
-            progress.style.width =
-                `${(sisaWaktu / 180) * 100}%`;
+            progress.style.width = `${(sisaWaktu / 180) * 100}%`;
         }
     }
 
@@ -83,11 +121,10 @@ export function initResult(goTo) {
 
     function mulaiTimer() {
         clearInterval(timerResult);
-
         sisaWaktu = 180;
         perbaruiTimer();
 
-        timerResult = setInterval(function () {
+        timerResult = setInterval(() => {
             sisaWaktu--;
             perbaruiTimer();
 
@@ -99,7 +136,11 @@ export function initResult(goTo) {
 
     tombolX.onclick = kembaliKeAwal;
 
-    document.addEventListener("layarAktif", function (event) {
+    if (tombolPrint) {
+        tombolPrint.onclick = () => window.print();
+    }
+
+    document.addEventListener("layarAktif", (event) => {
         if (event.detail === "result") {
             tampilkanWifiQR();
             mulaiTimer();
@@ -111,31 +152,7 @@ export function initResult(goTo) {
         }
     });
 }
-/* Timer otomatis 3 menit */
-let timerResult = null;
 
-document.addEventListener("layarAktif", function (event) {
-    if (event.detail === "result") {
-        clearTimeout(timerResult);
-
-        timerResult = setTimeout(function () {
-            window.location.hash = "";
-            document.querySelector('[data-ke="welcome"]')?.click();
-        }, 180000);
-    }
-
-    if (event.detail === "welcome") {
-        clearTimeout(timerResult);
-    }
-});
-
-const tombolPrint = document.getElementById("btn-print");
-
-if (tombolPrint) {
-    tombolPrint.onclick = function () {
-        window.print();
-    };
-}
 
 /* Menyiapkan foto untuk dicetak */
 export function siapkanFotoCetak(fotoUrl) {
@@ -147,17 +164,16 @@ export function siapkanFotoCetak(fotoUrl) {
         return;
     }
 
-    stripKiri.innerHTML = "";
-    stripKanan.innerHTML = "";
+    stripKiri.replaceChildren();
+    stripKanan.replaceChildren();
 
-    const foto1 = document.createElement("img");
-    foto1.src = fotoUrl;
-    foto1.alt = "Foto strip kiri";
-
-    const foto2 = document.createElement("img");
-    foto2.src = fotoUrl;
-    foto2.alt = "Foto strip kanan";
-
-    stripKiri.appendChild(foto1);
-    stripKanan.appendChild(foto2);
+    for (const [area, nama] of [
+        [stripKiri, "Foto strip kiri"],
+        [stripKanan, "Foto strip kanan"]
+    ]) {
+        const gambar = document.createElement("img");
+        gambar.src = fotoUrl;
+        gambar.alt = nama;
+        area.appendChild(gambar);
+    }
 }

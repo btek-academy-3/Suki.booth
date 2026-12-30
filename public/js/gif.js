@@ -1,4 +1,4 @@
-import { GIFEncoder, quantize, applyPalette } from "gifenc";
+import { GIFEncoder, quantize, applyPalette } from "./vendor/gifenc.esm.js";
 
 /* Membuat GIF dari kumpulan canvas */
 export async function makeGif(canvases) {
