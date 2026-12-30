@@ -31,3 +31,23 @@ Menyediakan server Express untuk melayani aset statis, aplikasi web dari `public
 ### Menjalankan Server
 ```bash
 node server/server.js
+
+## Job F: Result Screen
+
+**Fitur yang dikerjakan:**
+- Menampilkan hasil akhir foto.
+- Menyimpan foto ke server.
+- Menampilkan QR Code untuk download foto.
+- Download foto individual (JPG).
+- Membuat dan mengunduh animasi GIF.
+- Mencetak foto dengan layout A4 (4R).
+- Tombol keluar dari Result Screen.
+
+**File yang dikerjakan:**
+- `public/js/result.js`
+- `public/js/gif.js`
+- `public/js/vendor/gifenc.esm.js`
+- `public/css/result.css`
+
+**Library:**
+- `gifenc` – Untuk encoding dan pembuatan animasi GIF.
