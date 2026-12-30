@@ -1,9 +1,47 @@
 .kamera {
   width: 100%;
   max-width: 640px;
-  transform: scaleX(-1); 
+  transform: scaleX(-1);
   background: #000;
 }
 
 [hidden] { display: none !important; }
-#pratinjauFoto canvas { width: 100%; max-width: 320px; } 
+
+/* kamera di kiri, hasil jepretan di kanan */
+.panggung {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+#capture .areaKamera {
+  width: min(640px, 58vw, 62vh); /* 62vh menjaga tinggi tetap muat di layar */
+  margin: 0;
+}
+.panelHasil {
+  width: min(360px, 34vw);
+  text-align: center;
+}
+#infoFoto { min-height: 24px; margin-bottom: 8px; font-weight: 600; }
+#pratinjauFoto {
+  aspect-ratio: 4 / 3;
+  border: 3px dashed #2F80C9;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+#pratinjauFoto canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+#capture .judulLayar { margin: 0 0 12px; }
+#capture .baris { margin-bottom: 10px; }
+#capture .navigasiLayar { margin: 8px auto 0; }
+#capture .pilihan { padding: 7px 18px; }
+#capture .kembali, #capture .lanjut { padding: 10px; }
+#tombolMulai:disabled { display: none; } /* biar tombol Ulangi & Pakai satu baris */
+
+/* layar sempit: susun ke bawah */
+@media (max-width: 800px) {
+  .panggung { flex-direction: column; }
+  #capture .areaKamera, .panelHasil { width: 100%; max-width: 640px; }
+}
