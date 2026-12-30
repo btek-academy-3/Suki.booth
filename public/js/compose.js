@@ -86,8 +86,8 @@ export const FRAME_CONFIG = {
     ],
 
     f3: [
-      { x: 654, y: 572, w: 432, h: 345 },
       { x: 114, y: 572, w: 432, h: 345 },
+      { x: 654, y: 572, w: 432, h: 345 },
       { x: 114, y: 1045, w: 435, h: 346 },
       { x: 660, y: 1049, w: 433, h: 345 }
     ],
@@ -100,7 +100,7 @@ export const FRAME_CONFIG = {
     ],
 
     f5: [
-      { x: 77, y: 328, w: 510, h: 422 },
+      { x: 27, y: 328, w: 560, h: 422 },
       { x: 612, y: 539, w: 561, h: 422 },
       { x: 27, y: 856, w: 559, h: 423 },
       { x: 614, y: 1068, w: 559, h: 422 }
@@ -170,12 +170,18 @@ function getFilterCss(filterId, filtersMap = FILTERS) {
     : filter.css || 'none';
 }
 
+// Frame strip ada yang 3 kotak dan 4 kotak, jadi cari di kedua daftar
+function kelompok(layoutId, frameId) {
+  if (layoutId === 'grid') return 'grid';
+  return FRAME_CONFIG.strip3[frameId] ? 'strip3' : 'strip4';
+}
+
 export function getAvailableFrames(layoutId) {
   return Object.keys(FRAME_CONFIG[layoutId] || {});
 }
 
 export function getFrameFile(layoutId, frameId) {
-  return FRAME_FILES[layoutId]?.[frameId] || null;
+  return FRAME_FILES[kelompok(layoutId, frameId)]?.[frameId] || null;
 }
 
 export function getFrameUrl(layoutId, frameId) {
@@ -189,7 +195,7 @@ export function getFrameUrl(layoutId, frameId) {
 export function getSlotsForState(currentState = {}) {
   const { layoutId, frameId } = currentState;
 
-  const slots = FRAME_CONFIG[layoutId]?.[frameId];
+  const slots = FRAME_CONFIG[kelompok(layoutId, frameId)]?.[frameId];
 
   if (!slots) {
     throw new Error(
