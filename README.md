@@ -7,6 +7,25 @@
 - takePhotos: jepret sebanyak kotak di frame, bisa diulang per foto
 - Pilihan filter, timer, dan mirror dikunci setelah mulai
 
+## Job C — Komposisi Layout dan Frame (`public/js/compose.js`)
+- Menggabungkan foto hasil jepretan sesuai layout dan frame yang dipilih.
+- Menyesuaikan posisi dan ukuran foto agar sesuai dengan slot frame.
+- Menerapkan filter foto.
+- Menambahkan frame ke hasil komposisi.
+- Menggabungkan stiker dan teks ke dalam gambar akhir.
+- Teks dapat ditambahkan dan dipindahkan posisinya seperti objek stiker.
+- Memastikan posisi teks tetap sesuai ketika gambar akhir dihasilkan.
+
+## Job D — Hias Foto (`public/js/decorate.js`)
+- Menampilkan layar editor untuk menghias hasil foto.
+- Menampilkan daftar stiker yang tersedia.
+- Menambahkan stiker ke area foto.
+- Menggeser, mengubah ukuran, dan menghapus stiker.
+- Menambahkan teks pada foto.
+- Memungkinkan pengguna menggeser posisi teks pada area editor.
+- Mengirim perubahan posisi teks dan objek hiasan agar dapat diproses oleh Job C.
+- Menyediakan tombol selesai untuk melanjutkan ke layar hasil.
+
 
 ## Job E — Server & API (`server/server.js`)
 
