@@ -1,5 +1,13 @@
 # Suki.booth
 
+## Job B: Kamera (public/js/camera.js, screens-capture.js)
+- startCamera / stopCamera: menyalakan dan mematikan kamera
+- capturePhoto: menggambar video ke canvas, dibalik kalau mirror aktif
+- countdown: hitung mundur 3 atau 5 detik
+- takePhotos: jepret sebanyak kotak di frame, bisa diulang per foto
+- Pilihan filter, timer, dan mirror dikunci setelah mulai
+
+
 ## Job E — Server & API (`server/server.js`)
 
 Menyediakan server Express untuk melayani aset statis, aplikasi web dari `public/`, pembuatan QR WiFi, penyimpanan sesi foto, serta halaman unduhan untuk HP.
