@@ -12,7 +12,6 @@ export function showResult(foto) {
 }
 
 
-/* Mengambil QR WiFi dari server */
 async function tampilkanWifiQR() {
     const gambarQR = document.getElementById("wifi-qr-image");
     const statusQR = document.getElementById("wifi-qr-status");
@@ -37,33 +36,23 @@ async function tampilkanWifiQR() {
         }
 
         gambarQR.onload = () => {
-        gambarQR.hidden = false;
-        statusQR.textContent = "Scan untuk terhubung ke WiFi";
-    };
+            gambarQR.hidden = false;
+            statusQR.textContent = "Scan untuk terhubung ke WiFi";
+        };
 
-    gambarQR.onerror = () => {
-        gambarQR.hidden = true;
-        statusQR.textContent = "Gambar QR WiFi gagal ditampilkan.";
-    };
+        gambarQR.onerror = () => {
+            gambarQR.hidden = true;
+            statusQR.textContent = "Gambar QR WiFi gagal ditampilkan.";
+        };
 
-    gambarQR.src = data.qr;gambarQR.onload = () => {
-        gambarQR.hidden = false;
-        statusQR.textContent = "Scan untuk terhubung ke WiFi";
-    };
-
-    gambarQR.onerror = () => {
-        gambarQR.hidden = true;
-        statusQR.textContent = "Gambar QR WiFi gagal ditampilkan.";
-    };
-
-    gambarQR.src = data.qr;
+        gambarQR.src = data.qr;
 
     } catch (error) {
         console.error("Kesalahan QR WiFi:", error);
+        gambarQR.hidden = true;
         statusQR.textContent = "QR WiFi gagal dimuat.";
     }
 }
-
 
 /* Menampilkan QR Download dari server */
 function tampilkanDownloadQR(qr) {
@@ -78,11 +67,18 @@ function tampilkanDownloadQR(qr) {
         return;
     }
 
-    gambarQR.src = qr;
-    gambarQR.hidden = false;
-    statusQR.textContent = "Scan menggunakan HP untuk mengunduh foto.";
-}
+    gambarQR.onload = () => {
+        gambarQR.hidden = false;
+        statusQR.textContent = "Scan menggunakan HP untuk mengunduh foto.";
+    };
 
+    gambarQR.onerror = () => {
+        gambarQR.hidden = true;
+        statusQR.textContent = "QR Download gagal ditampilkan.";
+    };
+
+    gambarQR.src = qr;
+}
 
 /* Timer dan tombol result */
 export function initResult(goTo) {
@@ -137,8 +133,46 @@ export function initResult(goTo) {
     tombolX.onclick = kembaliKeAwal;
 
     if (tombolPrint) {
-        tombolPrint.onclick = () => window.print();
-    }
+    tombolPrint.onclick = async () => {
+        const foto = document.getElementById("result-photo");
+        const pilihanLembar = document.getElementById("print-copies");
+
+        if (!foto || !foto.src || !foto.complete || foto.naturalWidth === 0) {
+            alert("Foto belum tersedia untuk dicetak.");
+            return;
+        }
+
+        const jumlahLembar = Number(pilihanLembar?.value || 1);
+
+        try {
+            siapkanFotoCetak(foto.src, jumlahLembar);
+
+            const gambarCetak = document.querySelectorAll(
+                "#print-area img"
+            );
+
+            await Promise.all(
+                [...gambarCetak].map((img) => {
+                    if (img.complete && img.naturalWidth > 0) {
+                        return Promise.resolve();
+                    }
+
+                    return new Promise((resolve, reject) => {
+                        img.onload = resolve;
+                        img.onerror = reject;
+                    });
+                })
+            );
+
+            window.print();
+
+        } catch (error) {
+            console.error("Gagal menyiapkan cetakan:", error);
+            alert("Foto gagal disiapkan untuk dicetak.");
+        }
+    };
+}
+
 
     document.addEventListener("layarAktif", (event) => {
         if (event.detail === "result") {
@@ -154,26 +188,78 @@ export function initResult(goTo) {
 }
 
 
-/* Menyiapkan foto untuk dicetak */
-export function siapkanFotoCetak(fotoUrl) {
-    const stripKiri = document.getElementById("print-strip-left");
-    const stripKanan = document.getElementById("print-strip-right");
+/* Menyiapkan 1 atau 2 halaman cetak */
+export function siapkanFotoCetak(fotoUrl, jumlahLembar = 1) {
+    const areaCetak = document.getElementById("print-area");
 
-    if (!stripKiri || !stripKanan || !fotoUrl) {
+    if (!areaCetak || !fotoUrl) {
         console.error("Area cetak atau foto tidak tersedia!");
         return;
     }
 
-    stripKiri.replaceChildren();
-    stripKanan.replaceChildren();
+    areaCetak.replaceChildren();
 
-    for (const [area, nama] of [
-        [stripKiri, "Foto strip kiri"],
-        [stripKanan, "Foto strip kanan"]
-    ]) {
-        const gambar = document.createElement("img");
-        gambar.src = fotoUrl;
-        gambar.alt = nama;
-        area.appendChild(gambar);
+    const jumlah = Math.min(2, Math.max(1, Number(jumlahLembar) || 1));
+
+    for (let i = 0; i < jumlah; i++) {
+        const halaman = document.createElement("div");
+        halaman.className = "print-page";
+
+        const susunan = document.createElement("div");
+        susunan.className = "print-layout";
+
+        // Dua salinan foto 4R pada setiap halaman A4
+        for (let j = 0; j < 2; j++) {
+            const gambar = document.createElement("img");
+            gambar.src = fotoUrl;
+            gambar.alt = "Foto photobooth 4R";
+            susunan.appendChild(gambar);
+        }
+
+        halaman.appendChild(susunan);
+        areaCetak.appendChild(halaman);
     }
+}
+
+function blobKeDataURL(blob) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+
+        reader.readAsDataURL(blob);
+    });
+}
+
+export async function simpanFotoKeServer(foto, gifBlob = null) {
+    if (!foto) {
+        throw new Error("Foto hasil tidak tersedia.");
+    }
+
+    const payload = {
+        photo: foto.toDataURL("image/jpeg", 0.9)
+    };
+
+    if (gifBlob) {
+        payload.gif = await blobKeDataURL(gifBlob);
+    }
+
+    const response = await fetch("/api/sessions", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || "Gagal menyimpan foto.");
+    }
+
+    tampilkanDownloadQR(data.qr);
+
+    return data;
 }
