@@ -348,8 +348,9 @@ export async function showDecorateScreen(container) {
         selected = null;
     };
 
-    container.querySelector("#finish-decorate").onclick = async () => {
-        const tombolSelesai = container.querySelector("#finish-decorate");
+    
+container.querySelector("#finish-decorate").onclick = async () => {
+    const tombolSelesai = container.querySelector("#finish-decorate");
 
     try {
         tombolSelesai.disabled = true;
@@ -361,22 +362,29 @@ export async function showDecorateScreen(container) {
         // Menampilkan foto akhir
         showResult(fotoAkhir);
 
-        // Membuat GIF dari foto-foto kamera
+        // Mengambil seluruh foto individual
+        const semuaCanvas = exportPhotos(state);
+
+        // Menyesuaikan jumlah foto dengan jumlah foto yang diambil
+        const fotoIndividual = semuaCanvas.slice(0, state.photos.length);
+
+        // Membuat GIF
         let gifBlob = null;
 
         try {
-            const semuaCanvas = exportPhotos(state);
-            const canvasGIF = semuaCanvas.slice(0, state.photos.length);
-
-            if (canvasGIF.length >= 2) {
-                gifBlob = await makeGif(canvasGIF);
+            if (fotoIndividual.length >= 2) {
+                gifBlob = await makeGif(fotoIndividual);
             }
         } catch (error) {
             console.error("GIF gagal dibuat:", error);
         }
 
-        // Menyimpan foto dan GIF ke server
-        await simpanFotoKeServer(fotoAkhir, gifBlob);
+        // Menyimpan foto akhir, GIF, dan foto individual
+        await simpanFotoKeServer(
+            fotoAkhir,
+            gifBlob,
+            fotoIndividual
+        );
 
         // Berpindah ke halaman Result
         document.getElementById("decorate").style.display = "none";
@@ -397,6 +405,7 @@ export async function showDecorateScreen(container) {
         tombolSelesai.textContent = "Selesai";
     }
 };
+
 }
 
 document.addEventListener('layarAktif', event => {

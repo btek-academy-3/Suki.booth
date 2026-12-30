@@ -232,13 +232,22 @@ function blobKeDataURL(blob) {
     });
 }
 
-export async function simpanFotoKeServer(foto, gifBlob = null) {
+export async function simpanFotoKeServer(
+    foto,
+    gifBlob = null,
+    semuaCanvas = []
+) {
     if (!foto) {
         throw new Error("Foto hasil tidak tersedia.");
     }
 
     const payload = {
-        photo: foto.toDataURL("image/jpeg", 0.9)
+        photo: foto.toDataURL("image/jpeg", 0.9),
+
+        // Mengirim foto individual ke server
+        photos: semuaCanvas.map(canvas =>
+            canvas.toDataURL("image/jpeg", 0.9)
+        )
     };
 
     if (gifBlob) {
