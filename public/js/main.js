@@ -1,5 +1,6 @@
 import { resetState } from "./state.js";
 import { siapkanLayarAwal, segarkan } from "./screens-awal.js";
+import { initResult } from "./result.js";
 import "./screens-capture.js";
 
 let layar = document.getElementsByClassName("layar");
@@ -38,6 +39,9 @@ async function mulai() {
 
     pasangTombol();
     siapkanLayarAwal();
+
+    initResult(goTo);
+
     goTo("welcome");
 }
 

@@ -6,10 +6,73 @@
     <title>Result</title>
 </head>
 <body>
-    <h1 class="judulLayar">Hasil Foto</h1>
+    <h1>Hasil Photobooth</h1>
+    <p>Terima kasih sudah berfoto bersama kami!</p>
 
-    <div class="tombol navigasiLayar">
-        <button type="button" class="kembali" data-ke="welcome">Selesai, kembali ke awal</button>
+    <!-- Foto hasil photobooth -->
+    <div class="photo-container">
+        <img
+            id="result-photo"
+            src=""
+            alt="Hasil foto photobooth"
+        >
     </div>
+
+    <!-- QR Code -->
+    <div class="result-qr">
+
+        <div class="qr-box">
+            <h3>WiFi Café</h3>
+
+            <img
+                id="wifi-qr-image"
+                src=""
+                alt="QR Code WiFi"
+            >
+
+            <p>Scan untuk terhubung ke WiFi</p>
+            <p id="wifi-qr-status">Memuat QR WiFi...</p>
+        </div>
+
+        <div class="qr-box">
+            <h3>Download Foto</h3>
+
+            <div id="download-qr">
+                QR Download
+            </div>
+
+            <p>Scan untuk mengunduh foto</p>
+        </div>
+
+    </div>
+
+    <div class="result-timer">
+        <p>Waktu sesi tersisa</p>
+        <h2 id="result-countdown">03:00</h2>
+
+        <div class="timer-track">
+            <div id="timer-progress"></div>
+        </div>
+
+        <small>Halaman akan kembali ke awal secara otomatis.</small>
+    </div>
+
+    <div class="print-area">
+        <div class="print-strip" id="print-strip-left"></div>
+        <div class="print-strip" id="print-strip-right"></div>
+    </div>
+
+    <button id="btn-print" type="button">
+        Cetak Foto
+    </button>
+
+    <!-- Tombol kembali -->
+    <button
+        id="btn-close-result"
+        type="button"
+        aria-label="Kembali ke awal"
+    >
+        ×
+    </button>
 </body>
 </html>

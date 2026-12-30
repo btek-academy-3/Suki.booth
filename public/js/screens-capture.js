@@ -1,4 +1,5 @@
 import { state } from './state.js';
+import { getSlotsForState } from './compose.js';
 import { startCamera, stopCamera, takePhotos, pesanErrorKamera } from './camera.js';
 
 const el = id => document.getElementById(id);
@@ -41,8 +42,7 @@ document.addEventListener('layarAktif', async event => {
 
     state.photos = await takePhotos({
       video: el('video'),
-      // sementara, nanti diganti jumlah kotak di frame
-      total: state.layoutId === 'strip3' ? 3 : 4,
+      total: getSlotsForState(state).length, // ikut jumlah kotak frame
       timer: state.timer,
       mirror: state.mirror,
       angka: el('hitung'),
