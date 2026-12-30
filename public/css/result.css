@@ -115,3 +115,116 @@
     height: 140px;
     object-fit: contain;
 }
+
+/* TIMER RESULT */
+.result-timer {
+    width: 100%;
+    max-width: 300px;
+    margin: 25px auto;
+    padding: 18px;
+    background: #eef5fc;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.result-timer p {
+    color: #2F80C9;
+    font-weight: 600;
+}
+
+#result-countdown {
+    margin: 8px 0;
+    color: #2F80C9;
+    font-size: 32px;
+}
+
+.timer-track {
+    width: 100%;
+    height: 9px;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#timer-progress {
+    width: 100%;
+    height: 100%;
+    background: #F4C542;
+    transition: width 1s linear;
+}
+
+.result-timer small {
+    display: block;
+    margin-top: 10px;
+    color: #777;
+    font-size: 11px;
+}
+
+/* TOMBOL CETAK */
+#btn-print {
+    padding: 12px 28px;
+    margin: 15px auto;
+    border: none;
+    border-radius: 20px;
+    background: #2F80C9;
+    color: white;
+    font: 600 16px 'Fredoka', sans-serif;
+    cursor: pointer;
+}
+
+/* AREA CETAK 4R */
+.print-area {
+    display: none;
+}
+
+@media print {
+    @page {
+        size: 4in 6in;
+        margin: 0;
+    }
+
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    .print-area,
+    .print-area * {
+        visibility: visible;
+    }
+
+    .print-area {
+        display: flex !important;
+        width: 6in;
+        height: 4in;
+        padding: 0.15in;
+        gap: 0.1in;
+        box-sizing: border-box;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .print-strip {
+        width: 2.8in;
+        height: 3.7in;
+        border: 1px solid #ddd;
+        box-sizing: border-box;
+    }
+
+    #btn-print,
+    #btn-close-result,
+    .result-timer {
+        display: none !important;
+    }
+}
+.print-strip img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}

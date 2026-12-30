@@ -1,25 +1,3 @@
-async function kirimDataKeServer(framed, photos, gif) {
-    const response = await fetch("/api/sessions", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            framed,
-            photos,
-            gif
-        })
-    });
-
-    if (!response.ok) {
-        throw new Error("Gagal mengirim data ke server");
-    }
-
-    return await response.json();
-}
-
-
-
 /* Menampilkan foto hasil photobooth */
 export function showResult(foto) {
     const photo = document.getElementById("result-photo");
@@ -71,36 +49,115 @@ async function tampilkanWifiQR() {
 
 export function initResult(goTo) {
     const tombolX = document.getElementById("btn-close-result");
+    const countdown = document.getElementById("result-countdown");
+    const progress = document.getElementById("timer-progress");
+
+    let timerResult = null;
+    let sisaWaktu = 180;
 
     if (!tombolX) {
         console.error("Tombol X tidak ditemukan!");
         return;
     }
 
-    tombolX.onclick = function () {
+    function perbaruiTimer() {
+        const menit = Math.floor(sisaWaktu / 60);
+        const detik = sisaWaktu % 60;
+
+        if (countdown) {
+            countdown.textContent =
+                `${String(menit).padStart(2, "0")}:${String(detik).padStart(2, "0")}`;
+        }
+
+        if (progress) {
+            progress.style.width =
+                `${(sisaWaktu / 180) * 100}%`;
+        }
+    }
+
+    function kembaliKeAwal() {
+        clearInterval(timerResult);
+        timerResult = null;
         goTo("welcome");
-    };
+    }
+
+    function mulaiTimer() {
+        clearInterval(timerResult);
+
+        sisaWaktu = 180;
+        perbaruiTimer();
+
+        timerResult = setInterval(function () {
+            sisaWaktu--;
+            perbaruiTimer();
+
+            if (sisaWaktu <= 0) {
+                kembaliKeAwal();
+            }
+        }, 1000);
+    }
+
+    tombolX.onclick = kembaliKeAwal;
 
     document.addEventListener("layarAktif", function (event) {
         if (event.detail === "result") {
             tampilkanWifiQR();
+            mulaiTimer();
+        }
+
+        if (event.detail === "welcome") {
+            clearInterval(timerResult);
+            timerResult = null;
         }
     });
 }
+/* Timer otomatis 3 menit */
+let timerResult = null;
 
-function tampilkanDownloadQR(qr) {
-    const tempatQR = document.getElementById("download-qr");
+document.addEventListener("layarAktif", function (event) {
+    if (event.detail === "result") {
+        clearTimeout(timerResult);
 
-    if (!tempatQR || !qr) {
-        console.error("QR Download tidak tersedia!");
+        timerResult = setTimeout(function () {
+            window.location.hash = "";
+            document.querySelector('[data-ke="welcome"]')?.click();
+        }, 180000);
+    }
+
+    if (event.detail === "welcome") {
+        clearTimeout(timerResult);
+    }
+});
+
+const tombolPrint = document.getElementById("btn-print");
+
+if (tombolPrint) {
+    tombolPrint.onclick = function () {
+        window.print();
+    };
+}
+
+/* Menyiapkan foto untuk dicetak */
+export function siapkanFotoCetak(fotoUrl) {
+    const stripKiri = document.getElementById("print-strip-left");
+    const stripKanan = document.getElementById("print-strip-right");
+
+    if (!stripKiri || !stripKanan || !fotoUrl) {
+        console.error("Area cetak atau foto tidak tersedia!");
         return;
     }
 
-    tempatQR.innerHTML = "";
+    stripKiri.innerHTML = "";
+    stripKanan.innerHTML = "";
 
-    const gambar = document.createElement("img");
-    gambar.src = qr;
-    gambar.alt = "QR Code Download";
+    const foto1 = document.createElement("img");
+    foto1.src = fotoUrl;
+    foto1.alt = "Foto strip kiri";
 
-    tempatQR.appendChild(gambar);
+    const foto2 = document.createElement("img");
+    foto2.src = fotoUrl;
+    foto2.alt = "Foto strip kanan";
+
+    stripKiri.appendChild(foto1);
+    stripKanan.appendChild(foto2);
 }
