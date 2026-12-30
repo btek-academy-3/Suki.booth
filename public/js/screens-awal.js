@@ -3,9 +3,20 @@ import { state } from "./state.js";
 let daftarFrame = [];
 
 export function siapkanLayarAwal() {
+    let fotoFrame = document.getElementById("fotoFrame");
+    let frameKe = 1;
     let nama = document.getElementById("nama");
     let teks = nama.textContent;
     let hasil = "";
+
+    fotoFrame.onclick = function(){
+        frameKe = frameKe + 1;
+
+        if (frameKe > 6){
+            frameKe = 1;
+        }
+        fotoFrame.src = "/assets/frames/f" + frameKe + ".png";
+    }
 
     for (let i = 0; i < teks.length; i++) {
         hasil = hasil + "<span>" + teks[i] + "</span>";
