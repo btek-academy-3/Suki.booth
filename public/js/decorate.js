@@ -1,5 +1,17 @@
-import { state } from './state.js';
-import { compose, LAYOUTS } from './compose.js';
+import { state } from "./state.js";
+
+import {
+    compose,
+    LAYOUTS,
+    exportPhotos
+} from "./compose.js";
+
+import {
+    showResult,
+    simpanFotoKeServer
+} from "./result.js";
+
+import { makeGif } from "./gif.js";
 
 let selected = null;
 let textObject = null;
@@ -336,16 +348,64 @@ export async function showDecorateScreen(container) {
         selected = null;
     };
 
-    container.querySelector('#finish-decorate').onclick = () => {
-        document.getElementById('decorate').style.display = 'none';
-        document.getElementById('result').style.display = 'block';
+    
+container.querySelector("#finish-decorate").onclick = async () => {
+    const tombolSelesai = container.querySelector("#finish-decorate");
 
-        document.dispatchEvent(new CustomEvent('layarAktif', {
-            detail: 'result'
+    try {
+        tombolSelesai.disabled = true;
+        tombolSelesai.textContent = "Memproses foto...";
+
+        // Membuat foto akhir
+        const fotoAkhir = await compose(state);
+
+        // Menampilkan foto akhir
+        showResult(fotoAkhir);
+
+        // Mengambil seluruh foto individual
+        const semuaCanvas = exportPhotos(state);
+
+        // Menyesuaikan jumlah foto dengan jumlah foto yang diambil
+        const fotoIndividual = semuaCanvas.slice(0, state.photos.length);
+
+        // Membuat GIF
+        let gifBlob = null;
+
+        try {
+            if (fotoIndividual.length >= 2) {
+                gifBlob = await makeGif(fotoIndividual);
+            }
+        } catch (error) {
+            console.error("GIF gagal dibuat:", error);
+        }
+
+        // Menyimpan foto akhir, GIF, dan foto individual
+        await simpanFotoKeServer(
+            fotoAkhir,
+            gifBlob,
+            fotoIndividual
+        );
+
+        // Berpindah ke halaman Result
+        document.getElementById("decorate").style.display = "none";
+        document.getElementById("result").style.display = "block";
+
+        document.dispatchEvent(new CustomEvent("layarAktif", {
+            detail: "result"
         }));
 
         window.scrollTo(0, 0);
-    };
+
+    } catch (error) {
+        console.error("Gagal memproses hasil:", error);
+        alert("Foto gagal diproses atau disimpan. Silakan coba lagi.");
+
+    } finally {
+        tombolSelesai.disabled = false;
+        tombolSelesai.textContent = "Selesai";
+    }
+};
+
 }
 
 document.addEventListener('layarAktif', event => {
