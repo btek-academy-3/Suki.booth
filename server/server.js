@@ -77,15 +77,50 @@ function isValidSessionId(id) {
   return typeof id === 'string' && /^[a-zA-Z0-9_-]{6,64}$/.test(id);
 }
 
+function listFilesByPattern(dir, pattern) {
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => pattern.test(f))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+}
+
 function findSessionFiles(sessionDir) {
   const files = fs.readdirSync(sessionDir);
   const resultFile = files.find((f) => /^result\.(png|jpe?g|webp|gif)$/i.test(f)) || '';
   const gifFile = files.find((f) => /^animation\.gif$/i.test(f)) || '';
-  return { resultFile, gifFile };
+
+  const individualDir = path.join(sessionDir, 'individual');
+  const individualFiles = listFilesByPattern(
+    individualDir,
+    /^shot_\d+\.(png|jpe?g|webp|gif)$/i
+  ).map((f) => `/sessions/${path.basename(sessionDir)}/individual/${f}`);
+
+  // Fallback jika sesi lama masih menyimpan shot_* langsung di root folder sesi
+  const legacyShotFiles =
+    individualFiles.length === 0
+      ? files
+          .filter((f) => /^shot_\d+\.(png|jpe?g|webp|gif)$/i.test(f))
+          .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+          .map((f) => `/sessions/${path.basename(sessionDir)}/${f}`)
+      : [];
+
+  const gifFramesDir = path.join(sessionDir, 'gif-frames');
+  const gifFrameFiles = listFilesByPattern(
+    gifFramesDir,
+    /^frame_\d+\.(png|jpe?g|webp|gif)$/i
+  ).map((f) => `/sessions/${path.basename(sessionDir)}/gif-frames/${f}`);
+
+  return {
+    resultFile,
+    gifFile,
+    individualFiles: individualFiles.length ? individualFiles : legacyShotFiles,
+    gifFrameFiles,
+  };
 }
 
 const app = express();
-app.use(express.json({ limit: '30mb' }));
+app.use(express.json({ limit: '50mb' }));
 app.use('/assets', express.static(ASSETS_DIR, { fallthrough: false }));
 app.use('/sessions', express.static(DATA_DIR, { fallthrough: false }));
 app.use(express.static(PUBLIC_DIR));
@@ -145,7 +180,11 @@ app.post('/api/sessions', async (req, res) => {
     const {
       photo,
       photos = [],
+      individualPhotos = [],
+      shots = [],
       gif = '',
+      gifFrames = [],
+      frames = [],
       layout = '',
       frameId = '',
       filter = '',
@@ -153,26 +192,56 @@ app.post('/api/sessions', async (req, res) => {
 
     const mainDecoded = decodeBase64Image(photo);
     if (!mainDecoded) {
-      return res.status(400).json({ error: 'Field photo wajib berupa base64 atau data URL gambar yang valid.' });
+      return res.status(400).json({
+        error: 'Field photo wajib berupa base64 atau data URL gambar yang valid.',
+      });
     }
 
     const sessionId = `${Date.now().toString(36)}-${crypto.randomBytes(4).toString('hex')}`;
     const sessionDir = path.join(DATA_DIR, sessionId);
+    const individualDir = path.join(sessionDir, 'individual');
+    const gifFramesDir = path.join(sessionDir, 'gif-frames');
+
     fs.mkdirSync(sessionDir, { recursive: true });
+    fs.mkdirSync(individualDir, { recursive: true });
+    fs.mkdirSync(gifFramesDir, { recursive: true });
 
     const mainFilename = `result.${mainDecoded.ext}`;
     fs.writeFileSync(path.join(sessionDir, mainFilename), mainDecoded.buffer);
 
-    const savedPhotos = [];
-    if (Array.isArray(photos)) {
-      photos.forEach((item, idx) => {
-        const decoded = decodeBase64Image(item);
-        if (!decoded) return;
-        const filename = `shot_${idx + 1}.${decoded.ext}`;
-        fs.writeFileSync(path.join(sessionDir, filename), decoded.buffer);
-        savedPhotos.push(`/sessions/${sessionId}/${filename}`);
-      });
-    }
+    // Gabungkan sumber foto individual dari beberapa nama field yang mungkin dipakai Job F
+    const rawIndividual = Array.isArray(photos) && photos.length
+      ? photos
+      : Array.isArray(individualPhotos) && individualPhotos.length
+        ? individualPhotos
+        : Array.isArray(shots)
+          ? shots
+          : [];
+
+    const savedIndividualPaths = [];
+    rawIndividual.forEach((item, idx) => {
+      const decoded = decodeBase64Image(item);
+      if (!decoded) return;
+      const filename = `shot_${idx + 1}.${decoded.ext}`;
+      fs.writeFileSync(path.join(individualDir, filename), decoded.buffer);
+      savedIndividualPaths.push(`/sessions/${sessionId}/individual/${filename}`);
+    });
+
+    // Simpan frame GIF individual ke folder gif-frames/
+    const rawGifFrames = Array.isArray(gifFrames) && gifFrames.length
+      ? gifFrames
+      : Array.isArray(frames)
+        ? frames
+        : [];
+
+    const savedGifFramePaths = [];
+    rawGifFrames.forEach((item, idx) => {
+      const decoded = decodeBase64Image(item);
+      if (!decoded) return;
+      const filename = `frame_${idx + 1}.${decoded.ext}`;
+      fs.writeFileSync(path.join(gifFramesDir, filename), decoded.buffer);
+      savedGifFramePaths.push(`/sessions/${sessionId}/gif-frames/${filename}`);
+    });
 
     let gifUrl = '';
     if (gif) {
@@ -189,6 +258,9 @@ app.post('/api/sessions', async (req, res) => {
     const downloadUrl = `${BASE_URL}/download/${sessionId}`;
     const qrDataUrl = await QRCode.toDataURL(downloadUrl, { width: 320, margin: 2 });
 
+    const individualUrls = savedIndividualPaths.map((p) => `${BASE_URL}${p}`);
+    const gifFrameUrls = savedGifFramePaths.map((p) => `${BASE_URL}${p}`);
+
     const metadata = {
       sessionId,
       createdAt: new Date().toISOString(),
@@ -198,11 +270,15 @@ app.post('/api/sessions', async (req, res) => {
       downloadUrl,
       resultUrl,
       gifUrl,
-      photos: savedPhotos.map((p) => `${BASE_URL}${p}`),
+      photos: individualUrls,
+      individualPhotos: individualUrls,
+      gifFrames: gifFrameUrls,
     };
 
     fs.writeFileSync(path.join(sessionDir, 'meta.json'), JSON.stringify(metadata, null, 2));
-    writeLog(`INFO POST /api/sessions: tersimpan ${sessionId}`);
+    writeLog(
+      `INFO POST /api/sessions: tersimpan ${sessionId} (individual=${individualUrls.length}, gifFrames=${gifFrameUrls.length})`
+    );
 
     res.status(201).json({
       sessionId,
@@ -210,7 +286,9 @@ app.post('/api/sessions', async (req, res) => {
       resultUrl,
       gifUrl,
       qr: qrDataUrl,
-      photos: metadata.photos,
+      photos: individualUrls,
+      individualPhotos: individualUrls,
+      gifFrames: gifFrameUrls,
     });
   } catch (err) {
     writeLog(`ERROR POST /api/sessions: ${err.message}`);
@@ -251,9 +329,29 @@ app.get('/download/:id', (req, res) => {
   }
 
   try {
-    const { resultFile, gifFile } = findSessionFiles(sessionDir);
+    const { resultFile, gifFile, individualFiles, gifFrameFiles } = findSessionFiles(sessionDir);
     const photoSrc = resultFile ? `/sessions/${id}/${resultFile}` : '';
     const gifSrc = gifFile ? `/sessions/${id}/${gifFile}` : '';
+
+    const individualHtml = individualFiles
+      .map((src, i) => {
+        const ext = path.extname(src) || '.png';
+        return `<div class="item">
+          <img src="${escapeHtml(src)}" alt="Foto individual ${i + 1}" />
+          <a class="btn btn-secondary" href="${escapeHtml(src)}" download="${escapeHtml(`${id}-shot-${i + 1}${ext}`)}">Unduh Foto ${i + 1}</a>
+        </div>`;
+      })
+      .join('');
+
+    const gifFramesHtml = gifFrameFiles
+      .map((src, i) => {
+        const ext = path.extname(src) || '.png';
+        return `<div class="item">
+          <img src="${escapeHtml(src)}" alt="Frame GIF ${i + 1}" />
+          <a class="btn btn-secondary" href="${escapeHtml(src)}" download="${escapeHtml(`${id}-frame-${i + 1}${ext}`)}">Unduh Frame ${i + 1}</a>
+        </div>`;
+      })
+      .join('');
 
     res.type('html').send(`<!doctype html>
 <html lang="id">
@@ -263,11 +361,16 @@ app.get('/download/:id', (req, res) => {
   <title>Unduh Foto - Suki.booth</title>
   <style>
     body { font-family: system-ui, sans-serif; background: #0d0f14; color: #f3f4f6; margin: 0; padding: 24px; text-align: center; }
-    .card { max-width: 460px; margin: 0 auto; background: #161a22; border-radius: 16px; padding: 20px; }
+    .card { max-width: 540px; margin: 0 auto; background: #161a22; border-radius: 16px; padding: 20px; }
     img { width: 100%; border-radius: 12px; margin: 12px 0; }
-    .btn { display: inline-block; width: 100%; box-sizing: border-box; padding: 14px; margin-top: 10px; border-radius: 10px; background: #22d3ee; color: #091017; font-weight: 700; text-decoration: none; }
-    .btn-secondary { background: #2a3140; color: #f3f4f6; }
+    .btn { display: inline-block; width: 100%; box-sizing: border-box; padding: 12px; margin-top: 8px; border-radius: 10px; background: #22d3ee; color: #091017; font-weight: 700; text-decoration: none; }
+    .btn-secondary { background: #2a3140; color: #f3f4f6; font-size: 13px; padding: 10px; }
     .meta { font-size: 12px; color: #9ca3af; }
+    .section { margin-top: 24px; text-align: left; }
+    .section h3 { font-size: 15px; margin-bottom: 10px; color: #e5e7eb; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .item { background: #1d2330; padding: 8px; border-radius: 12px; }
+    .item img { margin: 0 0 6px 0; aspect-ratio: 4/3; object-fit: cover; }
   </style>
 </head>
 <body>
@@ -275,8 +378,26 @@ app.get('/download/:id', (req, res) => {
     <h2>Hasil Photobooth</h2>
     <p class="meta">Sesi: ${escapeHtml(id)}</p>
     ${photoSrc ? `<img src="${escapeHtml(photoSrc)}" alt="Hasil foto" />` : '<p>File foto belum tersedia.</p>'}
-    ${photoSrc ? `<a class="btn" href="${escapeHtml(photoSrc)}" download="${escapeHtml(`${id}-${resultFile}`)}">Unduh Foto</a>` : ''}
-    ${gifSrc ? `<img src="${escapeHtml(gifSrc)}" alt="GIF Photobooth" /><a class="btn btn-secondary" href="${escapeHtml(gifSrc)}" download="${escapeHtml(`${id}-animation.gif`)}">Unduh GIF</a>` : ''}
+    ${photoSrc ? `<a class="btn" href="${escapeHtml(photoSrc)}" download="${escapeHtml(`${id}-${resultFile}`)}">Unduh Foto Utama</a>` : ''}
+    ${gifSrc ? `<img src="${escapeHtml(gifSrc)}" alt="GIF Photobooth" /><a class="btn" href="${escapeHtml(gifSrc)}" download="${escapeHtml(`${id}-animation.gif`)}">Unduh GIF</a>` : ''}
+
+    ${
+      individualFiles.length
+        ? `<div class="section">
+            <h3>Foto Individual (${individualFiles.length})</h3>
+            <div class="grid">${individualHtml}</div>
+          </div>`
+        : ''
+    }
+
+    ${
+      gifFrameFiles.length
+        ? `<div class="section">
+            <h3>Frame GIF (${gifFrameFiles.length})</h3>
+            <div class="grid">${gifFramesHtml}</div>
+          </div>`
+        : ''
+    }
   </div>
 </body>
 </html>`);
